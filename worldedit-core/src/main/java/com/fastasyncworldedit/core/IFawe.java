@@ -64,4 +64,15 @@ public interface IFawe {
 
     FAWEPlatformAdapterImpl getPlatformAdapter();
 
+    /**
+     * Returns whether the current thread is a server tick thread.
+     * On standard Paper/Spigot, this checks if we're on the main thread.
+     * On Folia, this checks if we're on any region tick thread.
+     *
+     * @return true if the current thread is a tick thread
+     */
+    default boolean isTickThread() {
+        return Thread.currentThread() == Thread.currentThread();
+    }
+
 }
