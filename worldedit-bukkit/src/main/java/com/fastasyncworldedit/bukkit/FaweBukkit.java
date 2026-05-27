@@ -11,6 +11,8 @@ import com.fastasyncworldedit.bukkit.regions.ResidenceFeature;
 import com.fastasyncworldedit.bukkit.regions.TownyFeature;
 import com.fastasyncworldedit.bukkit.regions.WorldGuardFeature;
 import com.fastasyncworldedit.bukkit.util.BukkitTaskManager;
+import com.fastasyncworldedit.bukkit.util.FoliaTaskManager;
+import com.fastasyncworldedit.bukkit.util.FoliaUtil;
 import com.fastasyncworldedit.bukkit.util.ItemUtil;
 import com.fastasyncworldedit.bukkit.util.image.BukkitImageViewer;
 import com.fastasyncworldedit.core.FAWEPlatformAdapterImpl;
@@ -172,6 +174,9 @@ public class FaweBukkit implements IFawe, Listener {
      */
     @Override
     public TaskManager getTaskManager() {
+        if (FoliaUtil.isFolia()) {
+            return new FoliaTaskManager(plugin);
+        }
         return new BukkitTaskManager(plugin);
     }
 
@@ -285,6 +290,11 @@ public class FaweBukkit implements IFawe, Listener {
     @Override
     public FAWEPlatformAdapterImpl getPlatformAdapter() {
         return platformAdapter;
+    }
+
+    @Override
+    public boolean isTickThread() {
+        return Bukkit.isPrimaryThread();
     }
 
     private void setupPlotSquared() {

@@ -208,7 +208,13 @@ public class Fawe {
     }
 
     public static boolean isMainThread() {
-        return instance == null || instance.thread == Thread.currentThread();
+        if (instance == null) {
+            return true;
+        }
+        if (instance.implementation.isTickThread()) {
+            return true;
+        }
+        return instance.thread == Thread.currentThread();
     }
 
     /**
